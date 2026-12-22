@@ -53,18 +53,33 @@ body{min-height:100vh;min-height:100svh;padding:20px 14px}
 <p>Merry Christmas, Love. Always take care of yourself, okay? You deserve all the happiness in the world. ❤️</p>
 <p><b>With all my heart,<br>John Clint ✨</b></p>
 </div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="/for-mira/music.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-const btn=document.getElementById('btn');
-function drop(c){const e=document.createElement('span');e.className='f';e.textContent=c;e.style.left=Math.random()*95+'vw';e.style.fontSize=12+Math.random()*16+'px';e.style.animationDuration=5+Math.random()*5+'s';document.body.appendChild(e);e.onanimationend=()=>e.remove()}
-let timer;
-btn.onclick=()=>{btn.classList.add('lit');const w=document.getElementById('wish');w.hidden=false;w.scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('hint').textContent='You light it up';
-for(let i=0;i<20;i++)setTimeout(drop,i*90,'💗');
-timer=timer||setInterval(drop,350,'❄')};
+const bgMusic = document.getElementById('bgMusic');
+
+btn.onclick = () => {
+    btn.classList.add('lit');
+
+    const w = document.getElementById('wish');
+    w.hidden = false;
+    w.scrollIntoView({behavior:'smooth', block:'nearest'});
+
+    document.getElementById('hint').textContent = 'You light it up';
+
+    bgMusic.volume = 0.7;
+    bgMusic.play().catch(error => console.log(error));
+
+    for(let i=0; i<20; i++) {
+        setTimeout(drop, i*90, '💗');
+    }
+
+    timer = timer || setInterval(() => drop('❄'), 350);
+};
 </script>
-  <script>
-    document.addEventListener("click", function () {
-        document.getElementById("bgMusic").play();
-    }, { once: true });
-</script>
+
 </body>
 </html>
