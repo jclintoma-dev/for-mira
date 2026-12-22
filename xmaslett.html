@@ -62,5 +62,10 @@ btn.onclick=()=>{const m=document.getElementById('music');if(!m.firstChild)m.inn
 for(let i=0;i<20;i++)setTimeout(drop,i*90,'💗');
 timer=timer||setInterval(drop,350,'❄')};
 </script>
+  <script>
+    document.addEventListener("click", function () {
+        document.getElementById("bgMusic").play();
+    }, { once: true });
+</script>
 </body>
 </html>
